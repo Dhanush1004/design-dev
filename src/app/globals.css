@@ -180,8 +180,17 @@
   will-change: transform;
 }
 
+/* Eye cursor only appears on desktop viewports with a hover-capable fine mouse */
+.eye-cursor-canvas {
+  display: none;
+}
+
 /* Replace native browser cursor with custom eye cursor on fine-pointer desktops */
-@media (hover: hover) and (pointer: fine) {
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  html:not(.reduced-effects) .eye-cursor-canvas {
+    display: block;
+  }
+
   html:not(.reduced-effects),
   html:not(.reduced-effects) * {
     cursor: none !important;

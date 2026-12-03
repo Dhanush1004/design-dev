@@ -46,8 +46,8 @@ export function Navbar({
       <div
         className={`pointer-events-auto mx-auto flex max-w-[960px] items-center justify-between rounded-full border transition-all duration-300 ${
           scrolled
-            ? "border-white/90 bg-[#faf9fb]/85 px-4 py-2 text-[#252525] shadow-[0_14px_34px_rgba(38,154,237,0.16)] backdrop-blur-xl"
-            : "border-white/55 bg-white/18 px-4 py-2 text-white shadow-[0_12px_30px_rgba(25,78,128,0.18)] backdrop-blur-md"
+            ? "border-white/90 bg-[#faf9fb]/88 px-4 py-2 text-[#141414] shadow-[0_14px_34px_rgba(38,154,237,0.16)] backdrop-blur-xl"
+            : "border-white/80 bg-white/55 px-4 py-2 text-[#141414] shadow-[0_12px_30px_rgba(25,78,128,0.12)] backdrop-blur-md"
         }`}
       >
         <a
@@ -66,8 +66,8 @@ export function Navbar({
               onClick={(e) => handleLinkClick(e, item.href)}
               className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold tracking-[-0.01em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#269aed] ${
                 scrolled
-                  ? "text-[#252525]/80 hover:bg-[#269aed]/10 hover:text-[#252525]"
-                  : "text-white/90 hover:bg-white/20 hover:text-white"
+                  ? "text-[#141414]/80 hover:bg-[#269aed]/10 hover:text-[#141414]"
+                  : "text-[#141414]/85 hover:bg-white/60 hover:text-[#141414]"
               }`}
             >
               {item.label}
@@ -82,7 +82,7 @@ export function Navbar({
             className={`hidden rounded-full px-4 py-1.5 text-[13px] font-bold tracking-[-0.01em] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#269aed] sm:inline-flex ${
               scrolled
                 ? "bg-[#269aed] text-white shadow-[0_6px_18px_rgba(38,154,237,0.32)] hover:bg-[#1e87d6]"
-                : "bg-white text-[#252525] shadow-[0_8px_20px_rgba(25,78,128,0.2)] hover:bg-[#e5f2fa]"
+                : "bg-[#141414] text-white shadow-[0_8px_20px_rgba(25,78,128,0.18)] hover:bg-[#252525]"
             }`}
           >
             Start a build
@@ -95,8 +95,8 @@ export function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors md:hidden ${
               scrolled
-                ? "border-[#252525]/15 bg-white text-[#252525]"
-                : "border-white/50 bg-white/15 text-white"
+                ? "border-[#252525]/15 bg-white text-[#141414]"
+                : "border-white/85 bg-white/75 text-[#141414]"
             }`}
           >
             <svg

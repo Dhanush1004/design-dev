@@ -56,7 +56,7 @@ export function ArchitectureProcess() {
   return (
     <section
       id="process"
-      className="graph-paper-bg relative overflow-x-clip px-6 py-[96px] sm:py-[112px]"
+      className="graph-paper-bg relative overflow-x-clip px-5 py-[76px] sm:px-6 sm:py-[112px]"
     >
       <DoodleCanvas
         variant="spark"

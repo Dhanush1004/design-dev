@@ -147,9 +147,16 @@ export function PeekingEyesCanvas() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const desktopFinePointerMq = window.matchMedia(
+      "(min-width: 768px) and (hover: hover) and (pointer: fine)"
+    );
     const reduce = shouldReduceEffects();
     if (reduce) {
       document.documentElement.classList.add("reduced-effects");
+    }
+
+    if (reduce || !desktopFinePointerMq.matches) {
+      return;
     }
 
     let rafId = 0;
@@ -239,9 +246,23 @@ export function PeekingEyesCanvas() {
       }
     };
 
+    const syncPointerVisibility = () => {
+      if (!desktopFinePointerMq.matches) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      } else if (!rafId) {
+        rafId = window.requestAnimationFrame(drawEyes);
+      }
+    };
+
+    desktopFinePointerMq.addEventListener("change", syncPointerVisibility);
     rafId = window.requestAnimationFrame(drawEyes);
 
     return () => {
+      desktopFinePointerMq.removeEventListener("change", syncPointerVisibility);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
@@ -250,7 +271,7 @@ export function PeekingEyesCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="gsap-will-transform pointer-events-none fixed left-0 top-0 z-50 h-[44px] w-[72px] drop-shadow-[0_4px_10px_rgba(0,0,0,0.22)]"
+      className="eye-cursor-canvas gsap-will-transform pointer-events-none fixed left-0 top-0 z-50 h-[44px] w-[72px] drop-shadow-[0_4px_10px_rgba(0,0,0,0.22)]"
     />
   );
 }

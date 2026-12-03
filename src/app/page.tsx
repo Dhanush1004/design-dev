@@ -290,13 +290,15 @@ export default function HomePage() {
             },
           });
 
-          const draggables = Draggable.create(".sticky-note-draggable", {
-            type: "x,y",
-            bounds: "#about-board",
-            inertia: true,
-            edgeResistance: 0.65,
-            zIndexBoost: true,
-          });
+          const draggables = isDesktop
+            ? Draggable.create(".sticky-note-draggable", {
+                type: "x,y",
+                bounds: "#about-board",
+                inertia: true,
+                edgeResistance: 0.65,
+                zIndexBoost: true,
+              })
+            : [];
 
           // 3. #project backdrop scrub + header drift + Paper-material cards
           gsap.fromTo(
@@ -791,7 +793,7 @@ export default function HomePage() {
       <header
         ref={heroRef}
         id="hero"
-        className="relative flex min-h-[100svh] flex-col items-center justify-between overflow-hidden px-6 pb-28 pt-24 text-white sm:pt-28"
+        className="relative flex min-h-[88svh] flex-col items-center justify-between overflow-hidden px-5 pb-24 pt-24 text-white sm:min-h-[100svh] sm:px-6 sm:pb-28 sm:pt-28"
       >
         <div
           aria-hidden="true"
@@ -799,24 +801,24 @@ export default function HomePage() {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#194e80]/18 via-transparent to-[#194e80]/20"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/25 via-white/10 to-[#194e80]/15"
         />
 
-        {/* Lazy-loaded Three.js 3D Diorama with WebGL boundary + mobile fallback */}
+        {/* Lazy-loaded Three.js 3D Diorama (hidden completely on mobile viewports) */}
         <HeroSceneShell />
 
         {/* Subtle Hero Studio Stamp */}
         <div className="hero-wordmark pointer-events-none relative z-10 text-center">
-          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.22em] text-white/75">
+          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-[#141414]/75">
             Interactive 3D &amp; AI Systems Studio
           </span>
         </div>
 
         {/* Center Hero Composition */}
         <div className="hero-scroll-content gsap-will-transform pointer-events-none relative z-10 mx-auto flex max-w-[980px] flex-col items-center text-center">
-          <div className="hero-pill mb-8 inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-white/60 bg-white/20 px-4 py-1.5 text-[13px] font-semibold tracking-[0.02em] text-white backdrop-blur-md">
-            <span>DEV.78 — TECHNOLOGY DEVELOPMENT</span>
-            <span className="h-1 w-1 rounded-full bg-white/70" />
+          <div className="hero-pill mb-6 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/75 bg-white/30 px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.02em] text-[#141414] backdrop-blur-md sm:mb-8 sm:gap-2.5 sm:px-4 sm:text-[13px]">
+            <span>DEV.78 — TECH STUDIO</span>
+            <span className="h-1 w-1 rounded-full bg-[#141414]/40" />
             <span className="inline-flex items-center gap-1.5">
               <span className="hero-ambient-dot h-2 w-2 rounded-full bg-[#34c75a] shadow-[0_0_8px_#34c75a]" />
               Available for Q1 builds
@@ -846,19 +848,19 @@ export default function HomePage() {
               />
             </div>
 
-            <h1 className="font-display-hero text-[42px] text-white drop-shadow-[0_8px_28px_rgba(25,78,128,0.28)] sm:text-[58px] lg:text-[80px]">
+            <h1 className="font-display-hero text-[36px] leading-[0.98] text-[#141414] drop-shadow-[0_4px_20px_rgba(255,255,255,0.45)] sm:text-[58px] lg:text-[80px]">
               CODE THAT MAKES
               <br />
               USERS LOOK TWICE
             </h1>
           </div>
 
-          <p className="font-subhead hero-split-sub mt-7 max-w-[65ch] text-[17px] text-white/95 drop-shadow-[0_2px_12px_rgba(25,78,128,0.26)] sm:text-[22px]">
+          <p className="font-subhead hero-split-sub mt-5 max-w-[65ch] text-[16px] text-white drop-shadow-[0_2px_12px_rgba(25,78,128,0.34)] sm:mt-7 sm:text-[22px]">
             We engineer resilient web platforms, AI workflows, and tactile
             software products built to ship fast.
           </p>
 
-          <div className="hero-sub-cta pointer-events-auto mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="hero-sub-cta pointer-events-auto mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8 sm:gap-4">
             <CtaButton
               href="#project"
               label="Explore builds"
@@ -882,7 +884,7 @@ export default function HomePage() {
       {/* ================= ABOUT SECTION ================= */}
       <section
         id="about"
-        className="graph-paper-bg relative px-6 py-[110px] sm:py-[120px]"
+        className="graph-paper-bg relative px-5 py-[76px] sm:px-6 sm:py-[115px]"
       >
         <DoodleCanvas
           variant="spark"
@@ -941,7 +943,7 @@ export default function HomePage() {
               fillClass="bg-[#bbdafe]"
               onClick={(e) => scrollToSection(e, "#footer")}
             />
-            <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#949494]">
+            <span className="hidden text-[12px] font-semibold uppercase tracking-[0.06em] text-[#949494] md:inline">
               ✦ Drag sticky notes
             </span>
           </div>
@@ -949,7 +951,7 @@ export default function HomePage() {
           {/* 4 Draggable + Inertia Sticky-Note Stat Cards */}
           <div
             id="about-board"
-            className="relative mt-16 grid w-full max-w-[1040px] grid-cols-1 gap-8 py-4 sm:grid-cols-2 lg:grid-cols-4"
+            className="relative mt-10 grid w-full max-w-[1040px] grid-cols-1 gap-6 py-4 sm:mt-16 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4"
           >
             {STATS_NOTES.map((stat) => (
               <div
@@ -987,7 +989,7 @@ export default function HomePage() {
       {/* ================= #PROJECT SHOWCASE SECTION ================= */}
       <section
         id="project"
-        className="relative overflow-hidden bg-[#658db2] px-4 pb-[100px] pt-[96px] sm:px-6"
+        className="relative overflow-hidden bg-[#658db2] px-5 pb-[84px] pt-[76px] sm:px-6 sm:pb-[100px] sm:pt-[96px]"
       >
         <div
           aria-hidden="true"
@@ -1139,9 +1141,9 @@ export default function HomePage() {
       {/* ================= SERVICES SECTION ================= */}
       <section
         id="services"
-        className="graph-paper-bg relative px-6 py-[110px] sm:py-[120px]"
+        className="graph-paper-bg relative px-5 py-[76px] sm:px-6 sm:py-[115px]"
       >
-        <div className="mx-auto flex max-w-[920px] flex-col items-center gap-16">
+        <div className="mx-auto flex max-w-[920px] flex-col items-center gap-12 sm:gap-16">
           <div className="service-reveal">
             <SectionHeading
               title="WHERE WE CAN HELP YOU"
@@ -1204,7 +1206,7 @@ export default function HomePage() {
       {/* ================= REVIEWS SECTION ================= */}
       <section
         id="reviews"
-        className="graph-paper-bg relative px-6 py-[110px] sm:py-[120px]"
+        className="graph-paper-bg relative px-5 py-[76px] sm:px-6 sm:py-[115px]"
       >
         <DoodleCanvas
           variant="orbit"
@@ -1274,14 +1276,14 @@ export default function HomePage() {
       {/* ================= FAQS SECTION ================= */}
       <section
         id="faqs"
-        className="graph-paper-bg relative px-6 py-[110px] sm:py-[120px]"
+        className="graph-paper-bg relative px-5 py-[76px] sm:px-6 sm:py-[115px]"
       >
         <DoodleCanvas
           variant="orbit"
           color="#269aed"
           className="faq-doodle-spin gsap-will-transform pointer-events-none absolute left-8 top-14 hidden opacity-70 md:block lg:left-20"
         />
-        <div className="mx-auto flex max-w-[840px] flex-col items-center gap-16">
+        <div className="mx-auto flex max-w-[840px] flex-col items-center gap-12 sm:gap-16">
           <div className="faq-reveal">
             <SectionHeading
               title="ANSWERS BEFORE WE START"
@@ -1331,7 +1333,7 @@ export default function HomePage() {
       {/* ================= FOOTER SECTION ================= */}
       <footer
         id="footer"
-        className="bg-[#f3ea9a] px-4 pb-32 pt-4 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8"
+        className="bg-[#f3ea9a] px-4 pb-28 pt-4 sm:px-6 sm:pb-32 sm:pt-6 lg:px-8 lg:pt-8"
       >
         <div className="scenic-backdrop footer-card-anim gsap-will-transform relative mx-auto flex min-h-[620px] max-w-[1380px] flex-col justify-between overflow-hidden rounded-[24px] border-2 border-white/80 p-6 text-white shadow-xl sm:p-10 lg:p-12">
           <div

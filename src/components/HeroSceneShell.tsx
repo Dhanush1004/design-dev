@@ -7,23 +7,23 @@ function HeroSceneFallback() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block"
     >
-      {/* Lightweight ambient aura + architectural wireframe rings for SSR / mobile / reduced-motion */}
-      <div className="absolute left-1/2 top-[44%] h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(255,255,255,0.42),rgba(38,154,237,0.22)_46%,rgba(101,141,178,0.06)_74%,transparent_100%)] blur-[2px] sm:h-[420px] sm:w-[420px]" />
-      <div className="absolute left-1/2 top-[44%] h-[270px] w-[270px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/30 shadow-[0_18px_48px_rgba(38,154,237,0.18)] sm:h-[360px] sm:w-[360px]" />
-      <div className="absolute left-1/2 top-[44%] h-[200px] w-[200px] -translate-x-1/2 -translate-y-1/2 rotate-12 rounded-[36px] border border-white/25 bg-white/[0.06] backdrop-blur-[3px] sm:h-[260px] sm:w-[260px]" />
+      {/* Lightweight ambient aura + architectural wireframe rings for desktop SSR / WebGL loading */}
+      <div className="absolute left-1/2 top-[44%] h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_35%,rgba(255,255,255,0.42),rgba(38,154,237,0.22)_46%,rgba(101,141,178,0.06)_74%,transparent_100%)] blur-[2px]" />
+      <div className="absolute left-1/2 top-[44%] h-[360px] w-[360px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/30 shadow-[0_18px_48px_rgba(38,154,237,0.18)]" />
+      <div className="absolute left-1/2 top-[44%] h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rotate-12 rounded-[36px] border border-white/25 bg-white/[0.06] backdrop-blur-[3px]" />
 
-      <div className="absolute left-[8%] top-[24%] hidden rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-white/90 shadow-[0_8px_24px_rgba(25,78,128,0.16)] backdrop-blur-md md:block">
+      <div className="absolute left-[8%] top-[24%] rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-white/90 shadow-[0_8px_24px_rgba(25,78,128,0.16)] backdrop-blur-md">
         TS / Next.js
       </div>
-      <div className="absolute right-[9%] top-[28%] hidden rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-white/90 shadow-[0_8px_24px_rgba(25,78,128,0.16)] backdrop-blur-md md:block">
+      <div className="absolute right-[9%] top-[28%] rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-white/90 shadow-[0_8px_24px_rgba(25,78,128,0.16)] backdrop-blur-md">
         WebGL · Shaders
       </div>
-      <div className="absolute bottom-[23%] left-[12%] hidden rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-white/90 shadow-[0_8px_24px_rgba(25,78,128,0.16)] backdrop-blur-md md:block">
+      <div className="absolute bottom-[23%] left-[12%] rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-white/90 shadow-[0_8px_24px_rgba(25,78,128,0.16)] backdrop-blur-md">
         AI Agents · APIs
       </div>
-      <div className="absolute bottom-[25%] right-[11%] hidden rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-white/90 shadow-[0_8px_24px_rgba(25,78,128,0.16)] backdrop-blur-md md:block">
+      <div className="absolute bottom-[25%] right-[11%] rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-white/90 shadow-[0_8px_24px_rgba(25,78,128,0.16)] backdrop-blur-md">
         Edge Systems
       </div>
     </div>
@@ -82,22 +82,30 @@ function subscribe3DCapability(callback: () => void): () => void {
   };
 }
 
-function get3DCapabilitySnapshot(): boolean {
-  if (typeof window === "undefined") return false;
+type SceneMode = "mobile" | "fallback" | "webgl";
+
+function getSceneModeSnapshot(): SceneMode {
+  if (typeof window === "undefined") return "mobile";
   const mobile = window.matchMedia("(max-width: 767px)").matches;
+  if (mobile) return "mobile";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lowEnd = (navigator.hardwareConcurrency ?? 4) <= 2;
-  return hasWebGLContext() && !mobile && !reduced && !lowEnd;
+  return hasWebGLContext() && !reduced && !lowEnd ? "webgl" : "fallback";
 }
 
 export function HeroSceneShell() {
-  const enable3D = useSyncExternalStore(
+  const mode = useSyncExternalStore(
     subscribe3DCapability,
-    get3DCapabilitySnapshot,
-    () => false
+    getSceneModeSnapshot,
+    () => "mobile"
   );
 
-  if (!enable3D) {
+  // Completely hide 3D scene and all circular 3D fallback marks on mobile viewports
+  if (mode === "mobile") {
+    return null;
+  }
+
+  if (mode === "fallback") {
     return <HeroSceneFallback />;
   }
 

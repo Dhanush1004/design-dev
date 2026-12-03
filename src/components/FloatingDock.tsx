@@ -115,7 +115,7 @@ export function FloatingDock() {
         );
         gsap.to(window, {
           duration: 0.72,
-          scrollTo: { y: href, offsetY: 0 },
+          scrollTo: { y: href, offsetY: href === "#hero" ? 0 : 72 },
           ease: "power3.inOut",
         });
       } else {
@@ -129,7 +129,7 @@ export function FloatingDock() {
       ref={dockRef}
       aria-label="Quick section dock"
       onMouseLeave={() => handleIconHover(null)}
-      className="floating-dock fixed bottom-6 left-1/2 z-20 flex h-[72px] w-[264px] -translate-x-1/2 items-center justify-between px-2"
+      className="floating-dock fixed bottom-4 left-1/2 z-30 flex h-[64px] w-[240px] -translate-x-1/2 items-center justify-between px-1.5 sm:bottom-6 sm:h-[72px] sm:w-[264px] sm:px-2"
     >
       {/* About glossy avatar icon */}
       <a
@@ -138,7 +138,7 @@ export function FloatingDock() {
         aria-label="About dev.78"
         onMouseEnter={() => handleIconHover(0)}
         onClick={(e) => handleIconPress(e, "#about")}
-        className="dock-icon-btn gsap-will-transform group relative flex h-[56px] w-[56px] items-center justify-center rounded-[13px]"
+        className="dock-icon-btn gsap-will-transform group relative flex h-[48px] w-[48px] items-center justify-center rounded-[13px] sm:h-[56px] sm:w-[56px]"
       >
         <div
           className="flex h-full w-full items-center justify-center rounded-[13px] border border-white/70 shadow-md"
@@ -167,7 +167,7 @@ export function FloatingDock() {
         aria-label="Projects"
         onMouseEnter={() => handleIconHover(1)}
         onClick={(e) => handleIconPress(e, "#project")}
-        className="dock-icon-btn gsap-will-transform group relative flex h-[56px] w-[56px] items-center justify-center rounded-[13px]"
+        className="dock-icon-btn gsap-will-transform group relative flex h-[48px] w-[48px] items-center justify-center rounded-[13px] sm:h-[56px] sm:w-[56px]"
       >
         <div
           className="flex h-full w-full items-center justify-center rounded-[13px] border border-white/70 shadow-md"
@@ -194,7 +194,7 @@ export function FloatingDock() {
         aria-label="Services"
         onMouseEnter={() => handleIconHover(2)}
         onClick={(e) => handleIconPress(e, "#services")}
-        className="dock-icon-btn gsap-will-transform group relative flex h-[56px] w-[56px] items-center justify-center rounded-[13px]"
+        className="dock-icon-btn gsap-will-transform group relative flex h-[48px] w-[48px] items-center justify-center rounded-[13px] sm:h-[56px] sm:w-[56px]"
       >
         <div
           className="flex h-full w-full items-center justify-center rounded-[13px] border border-white/70 shadow-md"
@@ -234,7 +234,7 @@ export function FloatingDock() {
         aria-label="Contact dev.78"
         onMouseEnter={() => handleIconHover(3)}
         onClick={(e) => handleIconPress(e, "#footer")}
-        className="dock-icon-btn gsap-will-transform group relative flex h-[56px] w-[56px] items-center justify-center rounded-[13px]"
+        className="dock-icon-btn gsap-will-transform group relative flex h-[48px] w-[48px] items-center justify-center rounded-[13px] sm:h-[56px] sm:w-[56px]"
       >
         <div
           className="flex h-full w-full items-center justify-center rounded-[13px] border border-white/70 shadow-md"
