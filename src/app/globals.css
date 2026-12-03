@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+:root {
+  /* Core measured & CSS Design DNA color tokens */
+  --color-primary: #269aed;
+  --color-secondary: #767a3e;
+  --color-accent: #b09729;
+
+  --surface-sky: #658db2;
+  --surface-paper: #f5f3ea;
+  --surface-card: #ebe8ed;
+  --surface-elevated: #ffffff;
+
+  --ink-primary: #252525;
+  --ink-measured: #2b2e1d;
+  --ink-secondary: #525252;
+  --ink-muted: #949494;
+
+  /* Semantic tokens */
+  --semantic-success: #34c75a;
+  --semantic-warning: #fac900;
+  --semantic-error: #fd5d5c;
+  --semantic-info: #269aed;
+
+  /* Pastel sticker, bar & FAQ accents */
+  --pastel-pink: #fedcdd;
+  --pastel-blush-bar: #fbe7e3;
+  --pastel-blue: #bbdafe;
+  --pastel-sticker-blue: #e5f2fa;
+  --pastel-yellow: #f3ea9a;
+  --pastel-lime: #e0fd72;
+  --pastel-mint: #c7f8d9;
+  --pastel-lavender: #e2dcfd;
+
+  /* Typography */
+  --font-heading: "Mona Sans", sans-serif;
+  --font-body: "Mona Sans", "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-script: "Redacted Script", cursive;
+
+  /* Shape */
+  --radius-sm: 7.44px;
+  --radius-md: 12px;
+  --radius-lg: 16.08px;
+  --radius-pill: 66.98px;
+
+  /* Elevation — subtly tinted toward ambient sky/slate per 3D visual craft */
+  --shadow-low: 0px 0px 10px 0px rgba(25, 78, 128, 0.06);
+  --shadow-med: 0px 4px 20px 0px rgba(25, 78, 128, 0.14);
+  --shadow-high: 0px 2px 6px 0px rgba(25, 78, 128, 0.22),
+    inset 0px 2px 6px 0px rgba(255, 255, 255, 0.32);
+  --shadow-brutal: 4px 4px 0px 0px rgba(25, 78, 128, 0.14);
+  --shadow-cta: 0px 6px 14px 0px rgba(25, 78, 128, 0.16);
+
+  /* Motion */
+  --ease-bouncy: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 180ms;
+  --dur-normal: 350ms;
+  --dur-macro: 700ms;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-paper);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--surface-paper);
+    color: var(--ink-primary);
+  }
+}
+
+/* Graph-paper notebook grid background for middle sections */
+.graph-paper-bg {
+  background-color: var(--surface-paper);
+  background-image:
+    linear-gradient(to right, rgba(37, 37, 37, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 37, 37, 0.055) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Scenic Bliss-style landscape backdrop */
+.scenic-backdrop {
+  background-color: var(--surface-sky);
+  background-image: url("/images/bliss-meadow.jpg");
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+}
+
+/* Display typography helpers */
+.font-display-hero {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.font-section-h1 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -1.3px;
+}
+
+.font-subhead {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.4px;
+  font-feature-settings: "blwf" on, "cv03" on, "cv04" on, "cv09" on, "cv11" on;
+}
+
+/* Frosted macOS window project cards */
+.project-window-card {
+  border: 1.34px solid #ffffff;
+  border-radius: var(--radius-lg);
+  background: rgba(235, 232, 237, 0.94);
+  backdrop-filter: blur(8.61px);
+  -webkit-backdrop-filter: blur(8.61px);
+  box-shadow: var(--shadow-med);
+  transition:
+    transform var(--dur-normal) var(--ease-bouncy),
+    box-shadow var(--dur-normal) var(--ease-bouncy);
+  will-change: transform;
+}
+
+.project-window-card:hover {
+  transform: rotate(0deg) translateY(-8px) scale(1.015) !important;
+  box-shadow: 0px 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.window-titlebar {
+  background: rgba(209, 209, 209, 0.18);
+  backdrop-filter: blur(3.35px);
+  -webkit-backdrop-filter: blur(3.35px);
+  border-bottom: 0.67px solid #ffffff;
+  border-radius: 12px 12px 0 0;
+}
+
+/* Floating bottom macOS dock */
+.floating-dock {
+  background: rgba(240, 240, 240, 0.24);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgb(230, 230, 235);
+  border-radius: 16px;
+  box-shadow: var(--shadow-high);
+}
+
+/* Sticky-note folded bottom-right corner */
+.sticky-note-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 10px 10px 26px 10px;
+  box-shadow:
+    0px 8px 20px rgba(0, 0, 0, 0.08),
+    0px 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.sticky-note-card::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--fold-color, #e0fd72) 48%, rgba(0, 0, 0, 0.08) 52%);
+  border-top-left-radius: 8px;
+  pointer-events: none;
+}
+
+/* GPU-composited transform hint only on actively animated elements */
+.gsap-will-transform {
+  will-change: transform;
+}
+
+/* Replace native browser cursor with custom eye cursor on fine-pointer desktops */
+@media (hover: hover) and (pointer: fine) {
+  html:not(.reduced-effects),
+  html:not(.reduced-effects) * {
+    cursor: none !important;
+  }
+}
+
+/* Fallback for reduced motion or low-end hardware */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  html * {
+    cursor: auto !important;
+  }
+  .project-window-card,
+  .dock-icon-btn,
+  .cta-circle-fill {
+    transition: none !important;
+  }
+}
+
+html.reduced-effects,
+html.reduced-effects * {
+  cursor: auto !important;
+}
+
+html.reduced-effects .project-window-card,
+html.reduced-effects .dock-icon-btn,
+html.reduced-effects .cta-circle-fill {
+  transition: none !important;
+}
